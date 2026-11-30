@@ -1,1 +1,0 @@
-Copie aquí las fotografías originales autorizadas, organizadas por carpeta (fachada, zonas-comunes, habitaciones, restaurante, instalaciones, paipa). Luego ejecute: npm run images
