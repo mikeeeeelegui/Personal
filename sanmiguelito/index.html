@@ -367,6 +367,24 @@ body.ready .hero2 h1 em .wd{animation:wup 1s cubic-bezier(.2,.8,.2,1) both,shine
 .mhrs p{margin:0;line-height:1.35}
 .mhrs .mk{margin-bottom:.1rem}
 .mwm{opacity:.16}
+
+.tk{--notch:var(--fondo);display:grid;grid-template-columns:minmax(0,1fr) 270px;background:#fff;color:var(--tinta);box-shadow:0 18px 44px rgba(0,0,0,.26)}
+.band .tk{--notch:var(--ciruela)}
+.tkmain{padding:clamp(1.4rem,3.5vw,2.5rem);border-top:6px solid var(--mag)}
+.tkdate{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--mag-2)}
+.tktitle{font-size:clamp(1.9rem,4.2vw,2.8rem);margin:.35rem 0 1.5rem;color:var(--ciruela)}
+.tkgrid{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem 2.2rem}
+.tkgrid div{border-top:1px solid var(--linea);padding-top:.6rem}
+.tkgrid dt{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:1.3rem;line-height:1.1;color:var(--mag)}
+.tkgrid dd{margin:.2rem 0 0;font-weight:500;font-size:1.08rem}
+.tkstub{position:relative;background:var(--mag);color:#fff;padding:1.8rem 1.5rem;display:flex;flex-direction:column;justify-content:center;gap:.9rem;text-align:center;border-left:2px dashed rgba(255,255,255,.6)}
+.tkstub::before,.tkstub::after{content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:var(--notch)}
+.tkstub::before{top:-13px}.tkstub::after{bottom:-13px}
+.tkl{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;margin:0;opacity:.9}
+.tkp{font-family:var(--display);font-size:clamp(2.6rem,5vw,3.4rem);line-height:1;margin:0 0 .4rem}
+.tkstub .btn{width:100%}
+.band .tk h3.tktitle{color:var(--ciruela)}
+@media(max-width:760px){.tk{grid-template-columns:1fr}.tkstub{border-left:0;border-top:2px dashed rgba(255,255,255,.6)}.tkstub::before{left:-13px;top:-14px}.tkstub::after{left:auto;right:-13px;top:-14px;bottom:auto}}
 </style>
 </head>
 <body>
@@ -510,13 +528,10 @@ function dailyBlock(){
   return `<div class="vacio"><h3>Consulta nuestro menú de hoy por WhatsApp</h3><p class="lead" style="margin:0">Cambiamos el menú todos los días. Escríbenos y te contamos qué hay hoy.</p><a class="btn wa" href="${wa(MSG.menu)}" target="_blank" rel="noopener">${IC.wa} Consultar menú por WhatsApp</a></div>`;
  }
  const rows=[["Sopa",d.soup],["Proteína",d.protein],["Acompañamientos",d.sides],["Arroz",d.rice],["Ensalada",d.salad],["Bebida",d.drink]].filter(r=>r[1]);
- return `<article class="dia">${photo(d.photo,d.name||"Plato del día","Foto del plato del día")}
- <div class="body"><div class="fecha">${esc(longDate(d.date))}</div>${d.name?`<h3>${esc(d.name)}</h3>`:""}
- <dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
- ${d.price?`<div class="precio">${cop(d.price)}</div>`:""}
- <div style="display:flex;flex-wrap:wrap;gap:.6rem">
- <a class="btn wa" href="${wa(MSG.menu)}" target="_blank" rel="noopener">${IC.wa} Consultar menú por WhatsApp</a>
- <a class="btn sec" href="#menu">Ver menú completo</a></div></div></article>`;
+ return `<article class="tk"><div class="tkmain"><p class="tkdate">${esc(longDate(d.date))}</p><h3 class="tktitle">${d.name?esc(d.name):"Almuerzo ejecutivo"}</h3>
+ <dl class="tkgrid">${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl></div>
+ <div class="tkstub">${d.price?`<p class="tkl">Precio</p><p class="tkp">${cop(d.price)}</p>`:""}
+ <a class="btn wa" href="${wa(MSG.menu)}" target="_blank" rel="noopener">${IC.wa} Consultar por WhatsApp</a><a class="btn light" href="#menu">Ver menú completo</a></div></article>`;
 }
 function shell(inner){
  const st=status(),s=S.settings,r=route(),lg=s.logo||LOGO;
@@ -679,8 +694,7 @@ function admDaily(){
  const d=draft&&draft.kind==="daily"?draft.data:(draft={kind:"daily",data:{...S.daily,date:S.daily.date||bogota().date}}).data;
  return `<h2 style="font-size:1.6rem">Menú del día</h2><p class="note">Se muestra al público solo si está publicado y la fecha es la de hoy (hora de Colombia).</p>
  <div class="form">${input("date","Fecha","date",d.date)}${input("name","Nombre del menú o especialidad","text",d.name)}${input("soup","Sopa","text",d.soup)}${input("protein","Proteína","text",d.protein)}${input("sides","Acompañamientos","text",d.sides)}${input("rice","Arroz","text",d.rice)}${input("salad","Ensalada","text",d.salad)}${input("drink","Bebida","text",d.drink)}${input("price","Precio (COP)","number",d.price)}
- <div class="full">${imgField("photo","Fotografía del plato",d.photo)}</div>
- <label class="f full" style="display:flex;gap:.6rem;align-items:center"><input type="checkbox" data-f="published" ${d.published?"checked":""} style="width:22px;height:22px"> Publicado</label></div>
+  <label class="f full" style="display:flex;gap:.6rem;align-items:center"><input type="checkbox" data-f="published" ${d.published?"checked":""} style="width:22px;height:22px"> Publicado</label></div>
  <div><button class="btn" data-act="savedaily">Guardar menú</button></div>
  <h3>Menús anteriores</h3><div class="list">${S.history.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(h=>`<div class="lrow"><div class="t"><b>${esc(h.date)}</b> · ${esc(h.name||h.protein||"Sin nombre")}</div><button class="btn sm sec" data-act="loadh" data-date="${h.date}">Usar como base</button></div>`).join("")||"<p>Aún no hay menús guardados.</p>"}</div>`;
 }
