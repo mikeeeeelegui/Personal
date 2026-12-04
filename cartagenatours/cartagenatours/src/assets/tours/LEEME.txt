@@ -1,9 +1,0 @@
-FOTOS Y VIDEOS POR SERVICIO
-Cada servicio tiene su carpeta (mismo nombre que la URL /tour/<nombre>).
-Pon dentro:
-  foto1.png  -> portada del servicio
-  foto2.jpg, foto3.jpg ... -> galería de la ficha
-  video1.mp4 -> video (tarjeta al pasar el cursor, cabecera y galería)
-Formatos de foto: jpg, png, webp, avif. Video: mp4 o webm.
-Si la carpeta está vacía se usan fotos de ejemplo.
-Después de agregar archivos hay que volver a compilar/publicar la web.
