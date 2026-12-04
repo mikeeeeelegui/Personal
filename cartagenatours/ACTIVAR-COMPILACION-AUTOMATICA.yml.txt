@@ -1,0 +1,38 @@
+name: Compilar Mundo Artes
+
+# Cada vez que subes o cambias algo dentro de cartagenatours/ (fotos, videos, textos),
+# esta tarea compila la página y deja el resultado listo en la carpeta mundoartes/.
+on:
+  push:
+    paths:
+      - 'cartagenatours/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar y compilar
+        working-directory: cartagenatours
+        env:
+          BASE_PATH: /mundoartes/
+          SITE_URL: https://www.mikeleguizamo.com
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+      - name: Publicar en mundoartes/
+        run: |
+          rm -rf mundoartes
+          cp -r cartagenatours/dist mundoartes
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add mundoartes
+          git diff --cached --quiet || git commit -m "Compilar Mundo Artes"
+          git push
