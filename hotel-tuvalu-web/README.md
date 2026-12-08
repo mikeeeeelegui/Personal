@@ -14,4 +14,4 @@ En 1 o 2 minutos el sitio queda en `https://USUARIO.github.io/NOMBRE-DEL-REPOSIT
 
 ## Hacer cambios
 
-El código editable se entrega aparte (`codigo-fuente`). Si quiere guardarlo también en el repositorio, súbalo después como la carpeta `codigo-fuente/` dentro de este mismo repositorio. Las instrucciones están en su `README.md`.
+El código editable está en [`codigo-fuente/`](codigo-fuente/). Las instrucciones están en `codigo-fuente/README.md`.
