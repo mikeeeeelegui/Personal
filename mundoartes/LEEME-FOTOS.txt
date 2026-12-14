@@ -1,0 +1,18 @@
+COMO PONER FOTOS Y VIDEOS (sin compilar nada)
+==============================================
+Sube esta carpeta "mundoartes" a GitHub. Luego, para agregar fotos, solo entra a la
+carpeta de cada tour y sube los archivos (Add file > Upload files):
+
+  mundoartes/tours/<nombre-del-tour>/foto1.png   <- portada del tour
+  mundoartes/tours/<nombre-del-tour>/foto2.jpg
+  mundoartes/tours/<nombre-del-tour>/foto3.jpg   (hasta foto8)
+  mundoartes/tours/<nombre-del-tour>/video1.mp4  (hasta video3)
+
+Formatos: png, jpg, jpeg, webp. Nombres en minusculas, sin espacios.
+Medidas: fotos 1600x1200 (4:3), menos de 500 KB. Videos 1280x720, menos de 15 MB.
+La foto sube y se ve en la pagina en 1-2 minutos (lo que tarda GitHub Pages).
+
+PORTADA (carpeta mundoartes/photos/), una foto horizontal 2000x1200:
+  bandera, hero, torreReloj, calles, santoDomingo, murallaVista, velero, rosarioIsla, rosarioPlaya
+  Ejemplo: mundoartes/photos/velero.jpg
+  (esas mismas fotos salen en la seccion Destinos)
