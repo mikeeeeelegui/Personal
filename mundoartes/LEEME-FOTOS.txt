@@ -1,0 +1,14 @@
+COMO PONER FOTOS Y VIDEOS A UN TOUR (sin compilar nada)
+=======================================================
+En GitHub entra a:  mundoartes/tours/<nombre-del-tour>/   y usa Add file > Upload files.
+
+El nombre del archivo marca el ORDEN en que salen (1 primero):
+   foto1.jpg  foto2.jpg  video3.mp4  foto4.jpg ...   (hasta el numero 10)
+La foto1 es la portada de la tarjeta. Un video ocupa su numero, igual que una foto.
+
+REGLA: si subes aunque sea UN archivo a la carpeta del tour, la pagina muestra
+SOLO lo que subiste y quita las fotos por defecto de ese tour.
+
+Formatos: foto = jpg, jpeg, png o webp. Video = mp4 o webm.
+Nombres en minusculas, sin espacios. Fotos 1600 px de ancho y menos de 500 KB. Videos 1280x720, menos de 15 MB.
+Aparece en la pagina en 1-2 minutos.
